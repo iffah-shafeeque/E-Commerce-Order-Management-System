@@ -1,0 +1,14 @@
+# Use OpenJDK 11 as base image
+FROM openjdk:11-jre-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy JAR file from target to container
+COPY target/ecommerce-order-system-1.0.0.jar app.jar
+
+# Expose port 8080
+EXPOSE 8080
+
+# Run the application
+ENTRYPOINT ["java", "-jar", "app.jar"]

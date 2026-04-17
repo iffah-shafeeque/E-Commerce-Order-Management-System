@@ -47,4 +47,23 @@ public class InventoryService {
         }
         
         product.reduceStock(quantity);
-        System.out.println("Stock reduced for " + productId + ". New stock
+        System.out.println("Stock reduced for " + productId + ". New stock: " + product.getStockQuantity());
+    }
+    
+    public void addStock(String productId, int quantity) {
+        Product product = inventory.get(productId);
+        if (product != null) {
+            product.increaseStock(quantity);
+        }
+    }
+    
+    public void displayInventory() {
+        System.out.println("\n=== Current Inventory ===");
+        for (Product product : inventory.values()) {
+            System.out.println(product.getName() + " (ID: " + product.getProductId() + 
+                             ") - Stock: " + product.getStockQuantity() + 
+                             " - Price: Rs." + product.getPrice());
+        }
+        System.out.println("==========================\n");
+    }
+}
